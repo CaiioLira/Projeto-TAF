@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAF 2850m | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        
+        <!-- SIDEBAR / BOTTOM NAV -->
+        <aside class="sidebar glass-effect">
+            <div class="brand-section">
+                <h2>TAF 2850m</h2>
+                <p>Alvo: 04'26"/km</p>
+            </div>
+            <nav class="navigation">
+                <button class="nav-btn active" data-tab="dashboard">📊 Dashboard</button>
+                <button class="nav-btn" data-tab="planejamento">🗓️ Prescrição</button>
+                <button class="nav-btn" data-tab="log">✅ Registrar</button>
+                <button class="nav-btn" data-tab="graficos">📈 Performance</button>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="theme-toggle-btn" onclick="toggleTheme()">🌓 Alternar Tema</button>
+            </div>
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="content-area">
+            <div class="container-fluid">
+                
+                <header class="main-header glass-effect">
+                    <div class="xp-container">
+                        <div class="xp-info">
+                            <span>Nível de Preparação (XP)</span>
+                            <span id="xp-percentage">0%</span>
+                        </div>
+                        <div class="xp-bar-bg">
+                            <div class="xp-bar-fill" id="xp-bar" style="width: 0%;">
+                                <span class="xp-emoji">🏃‍♂️</span>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- ABA 1: DASHBOARD -->
+                <section id="tab-dashboard" class="tab-content active">
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-header"><span>Fase Atual</span></div>
+                            <div class="metric-value" id="fase-atual">Base</div>
+                            <div class="metric-desc" id="fase-datas">--</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-header"><span>Próximo Treino</span></div>
+                            <div class="metric-value" id="treino-amanha" style="font-size: 1.5rem;">--</div>
+                            <div class="metric-desc" id="treino-amanha-desc">--</div>
+                        </div>
+                    </div>
+
+                    <!-- Bloco Expansível: Treino do Dia -->
+                    <div class="treino-destaque glass-effect">
+                        <div class="destaque-header">
+                            <h3 id="td-data">Hoje</h3>
+                            <span class="badge-xp" id="td-xp">0 XP</span>
+                        </div>
+                        <h2 id="td-titulo">Descanso</h2>
+                        <div class="destaque-body">
+                            <div class="destaque-bloco">
+                                <h4>Alvo (Pace)</h4>
+                                <p id="td-pace">--</p>
+                            </div>
+                            <div class="destaque-bloco">
+                                <h4>Prescrição Detalhada</h4>
+                                <p id="td-descricao">Recuperação ativa ou descanso total.</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary w-100" onclick="redirecionarParaLog()">Ir para Execução</button>
+                    </div>
+                </section>
+
+                <!-- ABA 2: PLANEJAMENTO (JSON UPLOAD) -->
+                <section id="tab-planejamento" class="tab-content">
+                    <div class="upload-zone glass-effect">
+                        <h2>Importar Macrociclo</h2>
+                        <p>Faça o upload do arquivo <strong>.json</strong> estruturado pelo treinador.</p>
+                        <label class="btn btn-secondary w-100" style="text-align: center; cursor: pointer; display: inline-block; margin-top: 15px;">
+                            📁 Selecionar Arquivo JSON
+                            <input type="file" id="file-upload" accept=".json" style="display: none;" onchange="importarPlanejamento(event)">
+                        </label>
+                    </div>
+
+                    <div class="timeline-container">
+                        <h2>Visualização do Macrociclo</h2>
+                        <div id="timeline-lista"></div>
+                    </div>
+                </section>
+
+                <!-- ABA 3: REGISTRAR (LOG) -->
+                <section id="tab-log" class="tab-content">
+                    <div class="form-container glass-effect">
+                        <h2>Registrar Execução Diária</h2>
+                        <form id="form-treino">
+                            <div class="form-grid">
+                                <div class="form-group"><label>Data da Execução</label><input type="date" id="log-data" class="form-control" required></div>
+                                <div class="form-group"><label>Treino Referência</label><select id="log-treino-ref" class="form-control" required></select></div>
+                            </div>
+                            <div class="form-grid">
+                                <div class="form-group"><label>Pace Médio (mm:ss)</label><input type="text" id="log-pace" class="form-control" placeholder="04:30" required></div>
+                                <div class="form-group"><label>Distância Total (km)</label><input type="number" step="0.01" id="log-distancia" class="form-control" required></div>
+                            </div>
+                            <div class="form-grid">
+                                <div class="form-group"><label>RPE (Percepção 1-10)</label><input type="number" min="1" max="10" id="log-rpe" class="form-control" required></div>
+                                <div class="form-group"><label>Duração (minutos)</label><input type="number" id="log-duracao" class="form-control" required></div>
+                            </div>
+                            
+                            <hr class="form-divider">
+                            <h3 class="form-subtitle">Métricas do Sistema Nervoso (Sono)</h3>
+                            
+                            <div class="form-grid">
+                                <div class="form-group"><label>Sono Total (minutos)</label><input type="number" id="log-sono-total" class="form-control" placeholder="Ex: 420"></div>
+                                <div class="form-group"><label>Sono Profundo (minutos)</label><input type="number" id="log-sono-profundo" class="form-control" placeholder="Ex: 90"></div>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Salvar Log & Calcular CIT</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- ABA 4: PERFORMANCE -->
+                <section id="tab-graficos" class="tab-content">
+                    <div class="charts-grid">
+                        <div class="chart-box">
+                            <h3>Evolução de Pace vs Alvo</h3>
+                            <canvas id="chart-pace"></canvas>
+                        </div>
+                        <div class="chart-box">
+                            <h3>Volume Semanal (km)</h3>
+                            <canvas id="chart-volume"></canvas>
+                        </div>
+                        <div class="chart-box full-width">
+                            <h3>SNC: Fadiga Interna vs Sono Profundo</h3>
+                            <canvas id="chart-saude"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

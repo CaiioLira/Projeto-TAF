@@ -1,0 +1,545 @@
+[
+  {
+    "data": "2026-07-20",
+    "titulo": "Seg - Corrida: Intervalado de Potência",
+    "descricao": "Aquecimento: 10 min (5 min a 6,0 km/h + 5 min a 9,0 km/h). Principal: 6 tiros de 500m a 13,5 km/h. Intervalo: 1 min de caminhada ativa a 5,0 km/h entre os tiros. Desaquecimento: 3 min a 5,0 km/h. Inclinação: 1.0% fixa obrigatória. Marcar laps manualmente.",
+    "pace_alvo": "04:26",
+    "peso_xp": 3
+  },
+  {
+    "data": "2026-07-21",
+    "titulo": "Ter - Musculação: Membros Superiores + Core",
+    "descricao": "Puxada Aberta na Polia: 4x12 (descida de 3s). Supino Inclinado com Halteres: 4x12. Remada Curvada com Barra (Pegada Pronada): 3x12. Desenvolvimento Militar com Halteres: 3x12. Tríceps Corda + Rosca Direta: 3x12 (Super-série). Core (3 séries): Rolo Abdominal x15 + Elevação de Pernas x15 + Prancha Isométrica (60s).",
+    "pace_alvo": "00:00",
+    "peso_xp": 2
+  },
+  {
+    "data": "2026-07-22",
+    "titulo": "Qua - Corrida: Tempo Run (Limiar)",
+    "descricao": "Aquecimento: 5 min a 8,5 km/h. Inclinação: 1.0% fixa. Bloco Principal Contínuo: 3 km na velocidade fixa de 10,5 km/h + 1 km final acelerando imediatamente para 11,5 km/h. Desaquecimento: 3 min de caminhada a 5,0 km/h.",
+    "pace_alvo": "05:43",
+    "peso_xp": 2
+  },
+  {
+    "data": "2026-07-23",
+    "titulo": "Qui - Musculação: Membros Inferiores (Base)",
+    "descricao": "Foco em cadência e controle motor. Agachamento Livre (ou Hack): 4x8-10 (3s na descida). Leg Press 45º: 3x12 (amplitude total). Stiff: 4x10 (coluna neutra). Cadeira Extensora + Cadeira Flexora: 3x12 (Super-série sem intervalo). Panturrilha em pé: 4x15 (2s de pico de contração).",
+    "pace_alvo": "00:00",
+    "peso_xp": 3
+  },
+  {
+    "data": "2026-07-24",
+    "titulo": "Sex - Treino Técnico: Jiu-Jitsu",
+    "descricao": "Sessão de treino técnico de Jiu-Jitsu conforme rotina padrão da noite. Foco em manutenção de mobilidade articular defensiva e controle de intensidade cardíaca nos rolas.",
+    "pace_alvo": "00:00",
+    "peso_xp": 2
+  },
+  {
+    "data": "2026-07-25",
+    "titulo": "Sáb - Descanso Estrutural Absoluto",
+    "descricao": "Janela de Estudos das 05h15 às 08h15. Day Off total de treinos físicos. Foco em recuperação passiva do Sistema Nervoso Central, hidratação avançada e manutenção do ritmo biológico.",
+    "pace_alvo": "00:00",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-07-26",
+    "titulo": "Dom - Corrida: Rodagem Regenerativa",
+    "descricao": "Janela de Estudos das 05h15 às 08h15. Corrida às 12h30. Volume: 5 km contínuos na esteira. Velocidade: Fixa entre 8,5 km/h e 9,0 km/h. Inclinação: 1.0% fixa. Objetivo: Manter batimentos estritamente abaixo de 145 bpm.",
+    "pace_alvo": "06:40",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-07-27",
+    "titulo": "Seg - Corrida: Intervalado de Velocidade",
+    "descricao": "Aquecimento: 10 min a 9,0 km/h. Inclinação: 1.0% fixa. Bloco Principal: 8 tiros de 400m na velocidade de 13,8 km/h. Intervalo: 1 min e 15 seg de caminhada a 4,5 km/h. Desaquecimento: 5 min de caminhada lenta.",
+    "pace_alvo": "04:20",
+    "peso_xp": 3
+  },
+  {
+    "data": "2026-07-28",
+    "titulo": "Ter - Musculação: Membros Superiores + Core",
+    "descricao": "Puxada Frente (Polia): 4x10 (carga progressiva). Supino Reto com Halteres: 4x10. Remada Baixa Triangle: 3x12. Elevação Lateral + Frontal: 3x10 (Super-série). Tríceps Testa + Rosca Alternada: 3x12. Core (3 séries): Abdominal Supra com carga x20 + Prancha Lateral 45s cada lado.",
+    "pace_alvo": "00:00",
+    "peso_xp": 2
+  },
+  {
+    "data": "2026-07-29",
+    "titulo": "Qua - Corrida: Tempo Run Estabilizado",
+    "descricao": "Aquecimento: 5 min a 9,0 km/h. Inclinação: 1.0% fixa. Bloco Principal: 4 km contínuos travados na velocidade fixa de 11,0 km/h (Pace 05'27\"). Monitorar estabilidade da cadência acima de 170 spm. Desaquecimento: 3 min a 5,0 km/h.",
+    "pace_alvo": "05:27",
+    "peso_xp": 2
+  },
+  {
+    "data": "2026-07-30",
+    "titulo": "Qui - Musculação: Membros Inferiores (Potência)",
+    "descricao": "Agachamento Búlgaro: 3x10 cada perna (foco em estabilidade de joelho). Cadeira Extensora: 4x10 (fase concêntrica explosiva). Mesa Flexora: 4x10 (foco em posterior). Panturrilha Sentado: 4x20. Elevação Pélvica: 3x12.",
+    "pace_alvo": "00:00",
+    "peso_xp": 3
+  },
+  {
+    "data": "2026-07-31",
+    "titulo": "Sex - Treino Técnico: Jiu-Jitsu",
+    "descricao": "Sessão de treino técnico de Jiu-Jitsu conforme rotina padrão da noite. Priorizar posições de guarda para poupar impacto direto nos tendões patelares.",
+    "pace_alvo": "00:00",
+    "peso_xp": 2
+  },
+  {
+    "data": "2026-08-01",
+    "titulo": "Sáb - Descanso Estrutural Absoluto",
+    "descricao": "Janela de Estudos das 05h15 às 08h15. Day Off total de treinos físicos. Foco em recuperação passiva do Sistema Nervoso Central, hidratação avançada e manutenção do ritmo biológico.",
+    "pace_alvo": "00:00",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-08-02",
+    "titulo": "Dom - Corrida: Rodagem Longa Regenerativa",
+    "descricao": "Janela de Estudos das 05h15 às 08h15. Corrida às 12h30. Volume: 6 km contínuos na esteira. Velocidade: Fixa em 9,0 km/h. Inclinação: 1.0% fixa. Foco em manter o tempo de contato com o solo baixo mesmo em ritmo lento.",
+    "pace_alvo": "06:40",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-08-03",
+    "titulo": "Fase de Choque - Seg - Corrida: Intervalado de Alta Densidade",
+    "descricao": "ENTRADA NA FASE DE CHOQUE. Aquecimento: 10 min a 9,0 km/h. Inclinação: 1.0% fixa. Bloco Principal: 6 tiros de 500m na velocidade da meta antiga: 14,0 km/h. Intervalo: Reduzido para 1 min cravado de caminhada a 5,0 km/h. Desaquecimento: 4 min de caminhada.",
+    "pace_alvo": "04:17",
+    "peso_xp": 3
+  },
+  {
+    "data": "2026-08-04",
+    "titulo": "Fase de Choque - Ter - Musculação: Superiores (Densidade)",
+    "descricao": "Puxada Aberta + Supino Reto Halter: 4x10 (Bi-série sem descanso entre os dois). Remada Curvada + Flexão de Braço até a falha: 3x12. Desenvolvimento Militar: 4x10. Super-série de Braço: Rosca Direta + Tríceps Testa 3x12. Core: Rolo Abdominal 4x15.",
+    "pace_alvo": "00:00",
+    "peso_xp": 2
+  },
+  {
+    "data": "2026-08-05",
+    "titulo": "Fase de Choque - Qua - Corrida: Simulado de Ritmo (2km)",
+    "descricao": "Aquecimento: 8 min a 9,0 km/h. Inclinação: 1.0% fixa. Bloco Principal: 2 km contínuos na velocidade de 12,0 km/h (Pace 05'00\"). É um teste de sustentação mental de quebra de barreira psicológica. Desaquecimento: 5 min de caminhada.",
+    "pace_alvo": "05:00",
+    "peso_xp": 3
+  },
+  {
+    "data": "2026-08-06",
+    "titulo": "Fase de Choque - Qui - Musculação: Inferiores (Tensão Máxima)",
+    "descricao": "Agachamento Livre com Barra: 4x6 (Carga pesada, 85% RM). Leg Press 45º: 4x10 (Drop-set na última série). Cadeira Extensora: 3x10 (2s de isometria no pico). Stiff com Halteres: 4x8 (pesado). Panturrilha em pé: 5x12 (Carga máxima).",
+    "pace_alvo": "00:00",
+    "peso_xp": 3
+  },
+  {
+    "data": "2026-08-07",
+    "titulo": "Fase de Choque - Sex - Treino Técnico: Jiu-Jitsu",
+    "descricao": "Sessão de treino técnico de Jiu-Jitsu conforme rotina padrão da noite. Atenção redobrada à fadiga muscular das pernas gerada na quinta-feira.",
+    "pace_alvo": "00:00",
+    "peso_xp": 2
+  },
+  {
+    "data": "2026-08-08",
+    "titulo": "Fase de Choque - Sáb - Descanso Estrutural Absoluto",
+    "descricao": "Janela de Estudos das 05h15 às 08h15. Day Off total de treinos físicos. Foco em supercompensação tecidual após a primeira semana de choque.",
+    "pace_alvo": "00:00",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-08-09",
+    "titulo": "Fase de Choque - Dom - Corrida: Rodagem de Volume",
+    "descricao": "Janela de Estudos das 05h15 às 08h15. Corrida às 12h30. Volume: 6,5 km contínuos na esteira. Velocidade: Fixa em 9,5 km/h. Inclinação: 1.0% fixa. Objetivo: Manter mecânica alinhada mesmo sob o cansaço acumulado da semana.",
+    "pace_alvo": "06:18",
+    "peso_xp": 2
+  },
+  {
+    "data": "2026-08-10",
+    "titulo": "Fase de Choque - Seg - Corrida: Intervalado de Explosão",
+    "descricao": "Aquecimento: 10 min a 9,0 km/h. Inclinação: 1.0% fixa. Bloco Principal: 10 tiros de 300m na velocidade de 14,5 km/h (Acima do ritmo da meta). Intervalo: 1 min de caminhada lenta a 4,5 km/h. Desaquecimento: 4 min de caminhada.",
+    "pace_alvo": "04:08",
+    "peso_xp": 3
+  },
+  {
+    "data": "2026-08-11",
+    "titulo": "Fase de Choque - Ter - Musculação: Superiores + Core Ativo",
+    "descricao": "Barra Fixa (ou Graviton): 4 séries até a falha concêntrica. Supino Inclinado Barra: 4x8 (pesado). Remada Cavalinho: 3x10. Desenvolvimento Halter: 3x10. Rosca Scott + Tríceps Pulley: 3x12. Core: Elevação de pernas na barra 4x12.",
+    "pace_alvo": "00:00",
+    "peso_xp": 2
+  },
+  {
+    "data": "2026-08-12",
+    "titulo": "Fase de Choque - Qua - Corrida: Progressivo de Limiar",
+    "descricao": "Aquecimento: 5 min a 9,0 km/h. Inclinação: 1.0% fixa. Bloco Principal: 2 km a 10,5 km/h + 1,5 km a 11,5 km/h + 1 km final a 12,5 km/h (Pace 04'48\"). Sem pausas entre as mudanças de velocidade. Desaquecimento: 3 min a 5,0 km/h.",
+    "pace_alvo": "05:05",
+    "peso_xp": 3
+  },
+  {
+    "data": "2026-08-13",
+    "titulo": "Fase de Choque - Qui - Musculação: Inferiores (Volume e Carga)",
+    "descricao": "Agachamento Hack Machine: 4x10 (Carga progressiva). Leg Press 45º: 3x12 (Pés conjugados baixos). Cadeira Flexora: 4x12 (Foco na descida lenta). Cadeira Extensora: 4x12 (Drop-set na última). Panturrilha no Leg: 4x20.",
+    "pace_alvo": "00:00",
+    "peso_xp": 3
+  },
+  {
+    "data": "2026-08-14",
+    "titulo": "Fase de Choque - Sex - Treino Técnico: Jiu-Jitsu",
+    "descricao": "Sessão de treino técnico de Jiu-Jitsu conforme rotina padrão da noite. Evitar disputas de força isométrica desnecessárias nas pernas.",
+    "pace_alvo": "00:00",
+    "peso_xp": 2
+  },
+  {
+    "data": "2026-08-15",
+    "titulo": "Fase de Choque - Sáb - Descanso Estrutural Absoluto",
+    "descricao": "Janela de Estudos das 05h15 às 08h15. Day Off total de treinos físicos. Foco total em processamento cognitivo e reidratação tecidual profunda.",
+    "pace_alvo": "00:00",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-08-16",
+    "titulo": "Fase de Choque - Dom - Corrida: Rodagem Longa de Choque",
+    "descricao": "Janela de Estudos das 05h15 às 08h15. Corrida às 12h30. Volume máximo da periodização: 7,5 km contínuos na esteira. Velocidade estável de 9,5 km/h. Inclinação: 1.0% fixa. Exige alto foco mental.",
+    "pace_alvo": "06:18",
+    "peso_xp": 2
+  },
+  {
+    "data": "2026-08-17",
+    "titulo": "Fase de Choque - Seg - Corrida: Intervalado de Meta Elevada",
+    "descricao": "Aquecimento: 10 min a 9,0 km/h. Inclinação: 1.0% fixa. Bloco Principal: 5 tiros de 600m na velocidade alvo exata de 14,2 km/h (Ritmo dos 2.850m). Intervalo: 1 min e 30 seg de caminhada ativa. Desaquecimento: 4 min de caminhada.",
+    "pace_alvo": "04:12",
+    "peso_xp": 3
+  },
+  {
+    "data": "2026-08-18",
+    "titulo": "Fase de Choque - Ter - Musculação: Superiores (Manutenção)",
+    "descricao": "Puxada Aberta: 4x12. Supino Inclinado Halter: 4x12. Remada Baixa: 3x12. Desenvolvimento Militar: 3x12. Super-série de Braço: 3x12. Core: Prancha Isométrica 3 séries de 60s com contração máxima de glúteo.",
+    "pace_alvo": "00:00",
+    "peso_xp": 2
+  },
+  {
+    "data": "2026-08-19",
+    "titulo": "Fase de Choque - Qua - Corrida: Ritmo Contínuo Forte",
+    "descricao": "Aquecimento: 5 min a 9,0 km/h. Inclinação: 1.0% fixa. Bloco Principal: 4 km contínuos na velocidade estável de 11,5 km/h (Pace 05'13\"). Sustentação de limiar pura com foco em manter a cadência acima de 175 spm.",
+    "pace_alvo": "05:13",
+    "peso_xp": 3
+  },
+  {
+    "data": "2026-08-20",
+    "titulo": "Fase de Choque - Qui - Musculação: Inferiores (Estabilização)",
+    "descricao": "Agachamento Sumô: 3x12 (Carga moderada). Avanço Caminhando: 3x20 passos totais. Stiff com Barra: 4x10. Cadeira Flexora: 3x15. Panturrilha Sentado: 4x20 (cadência lenta).",
+    "pace_alvo": "00:00",
+    "peso_xp": 3
+  },
+  {
+    "data": "2026-08-21",
+    "titulo": "Fase de Choque - Sex - Treino Técnico: Jiu-Jitsu",
+    "descricao": "Sessão de treino técnico de Jiu-Jitsu conforme rotina padrão da noite. Último treino antes da semana de descarga parcial (Deload).",
+    "pace_alvo": "00:00",
+    "peso_xp": 2
+  },
+  {
+    "data": "2026-08-22",
+    "titulo": "Fase de Choque - Sáb - Descanso Estrutural Absoluto",
+    "descricao": "Janela de Estudos das 05h15 às 08h15. Day Off total de treinos físicos. Início do processo de recuperação sistêmica.",
+    "pace_alvo": "00:00",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-08-23",
+    "titulo": "Fase de Choque - Dom - Corrida: Rodagem Curta de Alívio",
+    "descricao": "Janela de Estudos das 05h15 às 08h15. Corrida às 12h30. Volume reduzido: 4 km contínuos na esteira. Velocidade: 9,0 km/h estável. Inclinação: 1.0% fixa. Foco em relaxamento e controle de frequência cardíaca baixa.",
+    "pace_alvo": "06:40",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-08-24",
+    "titulo": "Fase de Deload - Seg - Corrida: Intervalado Técnico (Volume Reduzido)",
+    "descricao": "SEMANA DE REGENERAÇÃO (DELOAD). Aquecimento: 10 min a 9,0 km/h. Inclinação: 1.0% fixa. Bloco Principal: Apenas 4 tiros de 500m na velocidade alvo de 14,2 km/h. Intervalo amplo: 2 min de caminhada lenta para recuperação total. Desaquecimento: 4 min.",
+    "pace_alvo": "04:12",
+    "peso_xp": 2
+  },
+  {
+    "data": "2026-08-25",
+    "titulo": "Fase de Deload - Ter - Musculação: Superiores (Carga Leve)",
+    "descricao": "Redução de 30% nas cargas de todos os exercícios de membros superiores. Manter 3 séries de 12 repetições sem atingir a falha concêntrica. Foco em fluxo sanguíneo. Core: Prancha Abdominal 3x45s.",
+    "pace_alvo": "00:00",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-08-26",
+    "titulo": "Fase de Deload - Qua - Corrida: Trote Regenerativo Curto",
+    "descricao": "Aquecimento: Não necessário. Inclinação: 1.0% fixa. Bloco Principal: 3,5 km contínuos em trote extremamente leve a 8,5 km/h. O objetivo exclusivo é bombear sangue e reduzir níveis residuais de cortisol.",
+    "pace_alvo": "07:03",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-08-27",
+    "titulo": "Fase de Deload - Qui - Musculação: Inferiores (Técnico/Mobilidade)",
+    "descricao": "Agachamento sem peso corporal: 3x20 (Foco em amplitude). Extensora leve: 3x15. Flexora leve: 3x15. Panturrilha em pé sem peso: 4x20. Sessão de 15 minutos de mobilidade de quadril e posterior.",
+    "pace_alvo": "00:00",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-08-28",
+    "titulo": "Fase de Deload - Sex - Treino Técnico: Jiu-Jitsu",
+    "descricao": "Sessão de treino técnico de Jiu-Jitsu leve. Foco estrito em posições técnicas e drill, evitando rolas de alta intensidade competitiva.",
+    "pace_alvo": "00:00",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-08-29",
+    "titulo": "Fase de Deload - Sáb - Descanso Estrutural Absoluto",
+    "descricao": "Janela de Estudos das 05h15 às 08h15. Day Off total de treinos físicos. Corpo totalmente pronto e recuperado para iniciar o bloco final de Peak.",
+    "pace_alvo": "00:00",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-08-30",
+    "titulo": "Fase de Deload - Dom - Corrida: Rodagem Base de Peak",
+    "descricao": "Janela de Estudos das 05h15 às 08h15. Corrida às 12h30. Volume: 5 km contínuos na esteira. Velocidade: Estabilizar em 9,5 km/h. Inclinação: 1.0% fixa. Transição para a fase final de ritmo de prova.",
+    "pace_alvo": "06:18",
+    "peso_xp": 2
+  },
+  {
+    "data": "2026-08-31",
+    "titulo": "Fase de Peak - Seg - Corrida: Intervalado Longo de Velocidade",
+    "descricao": "ENTRADA NA FASE DE POLIMENTO (PEAK). Aquecimento: 10 min a 9,0 km/h. Inclinação: 1.0% fixa. Bloco Principal: 4 tiros longos de 800m na velocidade alvo exata de 14,2 km/h. Intervalo: 2 min de caminhada ativa a 5,0 km/h. Desaquecimento: 4 min.",
+    "pace_alvo": "04:12",
+    "peso_xp": 3
+  },
+  {
+    "data": "2026-09-01",
+    "titulo": "Fase de Peak - Ter - Musculação: Superiores (Força Explosiva)",
+    "descricao": "Puxada Polia: 4x6 (fase concêntrica rápida). Supino Reto Halter: 4x6 (explosivo). Remada Baixa: 3x8. Desenvolvimento Militar: 3x8. Core (Circuitado 3x): Rolo Abdominal x15 + Elevação de pernas x15 + Prancha Isométrica (60s).",
+    "pace_alvo": "00:00",
+    "peso_xp": 2
+  },
+  {
+    "data": "2026-09-02",
+    "titulo": "Fase de Peak - Qua - Corrida: Simulado Parcial do TAF (1,5km)",
+    "descricao": "Aquecimento: 10 min a 9,0 km/h. Inclinação: 1.0% fixa. Bloco Principal: Correr 1,5 km cravados na velocidade de 14,2 km/h sem parar. Monitorar a estabilidade da mecânica e cadência. Desaquecimento: 5 min de caminhada lenta.",
+    "pace_alvo": "04:12",
+    "tempo_alvo_bloco": "06:20",
+    "peso_xp": 3
+  },
+  {
+    "data": "2026-09-03",
+    "titulo": "Fase de Peak - Qui - Musculação: Inferiores (Manutenção Estestrutural)",
+    "descricao": "Agachamento Livre com Barra: 3x8 (carga moderada/alta). Leg Press 45º: 3x10 (amplitude máxima). Stiff com Halteres: 3x10. Cadeira Extensora: 3x12. Panturrilha em pé: 4x15 (2s de contração).",
+    "pace_alvo": "00:00",
+    "peso_xp": 2
+  },
+  {
+    "data": "2026-09-04",
+    "titulo": "Fase de Peak - Sex - Treino Técnico: Jiu-Jitsu",
+    "descricao": "Sessão de treino técnico de Jiu-Jitsu conforme rotina padrão da noite. Foco em controle de posição e manutenção de isometria defensiva leve.",
+    "pace_alvo": "00:00",
+    "peso_xp": 2
+  },
+  {
+    "data": "2026-09-05",
+    "titulo": "Fase de Peak - Sáb - Descanso Estrutural Absoluto",
+    "descricao": "Janela de Estudos das 05h15 às 08h15. Day Off total de treinos físicos. Foco em descanso mental e consolidação de conteúdo de estudos.",
+    "pace_alvo": "00:00",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-09-06",
+    "titulo": "Fase de Peak - Dom - Corrida: Rodagem de Ritmo Consistente",
+    "descricao": "Janela de Estudos das 05h15 às 08h15. Corrida às 12h30. Volume: 5 km contínuos na esteira. Velocidade estável travada em 10,0 km/h (Pace 06'00\"). Inclinação: 1.0% fixa. Economia de corrida excelente.",
+    "pace_alvo": "06:00",
+    "peso_xp": 2
+  },
+  {
+    "data": "2026-09-07",
+    "titulo": "Fase de Peak - Seg - Corrida: Intervalado de Alta Velocidade",
+    "descricao": "Aquecimento: 10 min a 9,0 km/h. Inclinação: 1.0% fixa. Bloco Principal: 8 tiros rápidos de 400m na velocidade de 14,5 km/h. Intervalo: 1 min e 15 seg de caminhada a 4,5 km/h. Marcar laps no relógio de forma precisa.",
+    "pace_alvo": "04:08",
+    "peso_xp": 3
+  },
+  {
+    "data": "2026-09-08",
+    "titulo": "Fase de Peak - Ter - Musculação: Superiores + Core",
+    "descricao": "Puxada Aberta: 4x10. Supino Inclinado Halter: 4x10. Remada Baixa: 3x10. Desenvolvimento Halter: 3x10. Super-série de Braço: 3x12. Core: Prancha Isométrica 3x60s com ativação de transverso abdominal.",
+    "pace_alvo": "00:00",
+    "peso_xp": 2
+  },
+  {
+    "data": "2026-09-09",
+    "titulo": "Fase de Peak - Qua - Corrida: Simulado Avançado do TAF (2,0km)",
+    "descricao": "Aquecimento: 10 min a 9,0 km/h. Inclinação: 1.0% fixa. Bloco Principal: Correr 2,0 km contínuos na velocidade exata da meta de 14,2 km/h. Teste de tolerância de lactato e economia de passada. Desaquecimento: 4 min de caminhada.",
+    "pace_alvo": "04:12",
+    "tempo_alvo_bloco": "08:24",
+    "peso_xp": 3
+  },
+  {
+    "data": "2026-09-10",
+    "titulo": "Fase de Peak - Qui - Musculação: Inferiores (Estabilidade e Força)",
+    "descricao": "Agachamento Livre: 3x8 (Carga controlada). Avanço Estático: 3x10 cada perna. Stiff Halter: 3x10. Cadeira Extensora: 3x12 (Foco na fase excêntrica). Panturrilha em pé: 4x15.",
+    "pace_alvo": "00:00",
+    "peso_xp": 2
+  },
+  {
+    "data": "2026-09-11",
+    "titulo": "Fase de Peak - Sex - Treino Técnico: Jiu-Jitsu",
+    "descricao": "Sessão de treino técnico de Jiu-Jitsu conforme rotina padrão da noite. Movimentações fluidas sem choque de impacto articular.",
+    "pace_alvo": "00:00",
+    "peso_xp": 2
+  },
+  {
+    "data": "2026-09-12",
+    "titulo": "Fase de Peak - Sáb - Descanso Estrutural Absoluto",
+    "descricao": "Janela de Estudos das 05h15 às 08h15. Day Off total de treinos físicos. Foco em recuperação muscular e estoque de glicogênio.",
+    "pace_alvo": "00:00",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-09-13",
+    "titulo": "Fase de Peak - Dom - Corrida: Rodagem Pré-Simulado Final",
+    "descricao": "Janela de Estudos das 05h15 às 08h15. Corrida às 12h30. Volume reduzido: 4,5 km contínuos na esteira. Velocidade estável de 9,5 km/h. Inclinação: 1.0% fixa. Corrida confortável guardando energia para o teste de segunda.",
+    "pace_alvo": "06:18",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-09-14",
+    "titulo": "Fase de Peak - Seg - Corrida: SIMULADO REAL DO TAF (12 MINUTOS)",
+    "descricao": "TESTE DE MÁXIMA INTENSIDADE. Aquecimento: 10 min a 9,0 km/h. Inclinação: 1.0% fixa. Bloco Principal: Ligar o cronômetro e correr exatamente por 12 minutos a 14,2 km/h para cravar a marca de 2.850 metros. Desaquecimento: 5 min de caminhada.",
+    "pace_alvo": "04:12",
+    "distancia_alvo": "2.850m",
+    "peso_xp": 3
+  },
+  {
+    "data": "2026-09-15",
+    "titulo": "Fase de Peak - Ter - Musculação: Superiores (Manutenção Leve)",
+    "descricao": "Puxada Polia: 3x12. Supino Inclinado Halter: 3x12. Remada Baixa: 3x12. Elevação Lateral: 3x12. Core: Prancha Isométrica 3x45s. Treino de baixa intensidade apenas para circulação após o simulado de ontem.",
+    "pace_alvo": "00:00",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-09-16",
+    "titulo": "Fase de Peak - Qua - Corrida: Trote Regenerativo Ativo",
+    "descricao": "Aquecimento: Não necessário. Inclinação: 1.0% fixa. Bloco Principal: 4 km contínuos em ritmo muito confortável a 8,5 km/h. Foco exclusivo em manter a frequência cardíaca baixa e ejetar resíduos metabólicos.",
+    "pace_alvo": "07:03",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-09-17",
+    "titulo": "Fase de Peak - Qui - Musculação: Inferiores (Prevenção e Mobilidade)",
+    "descricao": "Agachamento peso corporal: 3x15. Cadeira Extensora leve: 3x12. Cadeira Flexora leve: 3x12. Panturrilha em pé sem peso: 4x15. 15 minutos focados em mobilidade de tornozelo e flexores de quadril.",
+    "pace_alvo": "00:00",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-09-18",
+    "titulo": "Fase de Peak - Sex - Treino Técnico: Jiu-Jitsu (Último de Intensidade)",
+    "descricao": "Sessão de treino técnico de Jiu-Jitsu conforme rotina padrão da noite. Última sessão com rolas soltos, focado em posições seguras.",
+    "pace_alvo": "00:00",
+    "peso_xp": 2
+  },
+  {
+    "data": "2026-09-19",
+    "titulo": "Fase de Peak - Sáb - Descanso Estrutural Absoluto",
+    "descricao": "Janela de Estudos das 05h15 às 08h15. Day Off total de treinos físicos. Início oficial do período de Tapering (Polimento final para a prova).",
+    "pace_alvo": "00:00",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-09-20",
+    "titulo": "Fase de Peak - Dom - Corrida: Ativação de Passada",
+    "descricao": "Janela de Estudos das 05h15 às 08h15. Corrida às 12h30. Volume curto: 4 km contínuos na esteira. Velocidade: 3 km a 9,5 km/h + 1 km final na velocidade de meta de 14,2 km/h para ativação neuromuscular de passada.",
+    "pace_alvo": "06:18",
+    "peso_xp": 2
+  },
+  {
+    "data": "2026-09-21",
+    "titulo": "Fase de Peak - Seg - Corrida: Intervalado de Manutenção de Ritmo",
+    "descricao": "Aquecimento: 10 min a 9,0 km/h. Inclinação: 1.0% fixa. Bloco Principal: Apenas 4 tiros de 400m na velocidade exata de 14,2 km/h. Intervalo longo: 2 min de caminhada ativa para garantir zero fadiga acumulada. Desaquecimento: 3 min.",
+    "pace_alvo": "04:12",
+    "peso_xp": 2
+  },
+  {
+    "data": "2026-09-22",
+    "titulo": "Fase de Peak - Ter - Musculação: Superiores (Circuito de Tonificação)",
+    "descricao": "Circuito leve de 3 séries por 12 repetições de Puxada polia, Supino máquina e Desenvolvimento halter. Cargas leves a moderadas. Core: Prancha Abdominal 3x45s. Sem gerar microlesões musculares.",
+    "pace_alvo": "00:00",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-09-23",
+    "titulo": "Fase de Peak - Qua - Corrida: Rodagem Curta de Conexão",
+    "descricao": "Aquecimento: Não necessário. Inclinação: 1.0% fixa. Bloco Principal: 3 km contínuos na esteira travados em 9,0 km/h. Foco total em relaxamento muscular, respiração profunda ritmada e controle mental de ansiedade.",
+    "pace_alvo": "06:40",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-09-24",
+    "titulo": "Fase de Peak - Qui - Mobilidade e Estabilização de Core",
+    "descricao": "Sessão exclusiva em solo: 20 minutos de rotina de mobilidade profunda de quadril, joelhos e tornozelos + 3 séries de Prancha Isométrica de 45 segundos. Sem uso de pesos ou sobrecarga externa.",
+    "pace_alvo": "00:00",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-09-25",
+    "titulo": "Fase de Peak - Sex - Treino Técnico: Jiu-Jitsu (Drills Apenas)",
+    "descricao": "Sessão de Jiu-Jitsu exclusivamente focada em drills técnicos de fluxo. Proibido rolas de alta intensidade ou disputas de força bruta na chave. Foco total em preservação articular.",
+    "pace_alvo": "00:00",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-09-26",
+    "titulo": "Fase de Peak - Sáb - Descanso Estrutural Absoluto",
+    "descricao": "Janela de Estudos das 05h15 às 08h15. Day Off total. Dormir rigorosamente entre 21h00 e 22h00. Hidratação reforçada ao longo do dia.",
+    "pace_alvo": "00:00",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-09-27",
+    "titulo": "Fase de Peak - Dom - Corrida: Último Trote de Despertar",
+    "descricao": "Janela de Estudos das 05h15 às 08h15. Corrida às 12h30. Volume mínimo: 2,5 km contínuos em ritmo regenerativo de 9,0 km/h apenas para manter o tônus neuromuscular ativo. Inclinação: 1.0% fixa.",
+    "pace_alvo": "06:40",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-09-28",
+    "titulo": "Semana do TAF - Seg - Corrida: Ativação Curta de Meta",
+    "descricao": "SEMANA DO TESTE OFICIAL. Aquecimento: 8 min a 9,0 km/h. Inclinação: 1.0% fixa. Bloco Principal: Apenas 2 tiros curtos de 300m na velocidade de 14,2 km/h com intervalo de 2 min de caminhada. Apenas para calibração final do ritmo de prova.",
+    "pace_alvo": "04:12",
+    "peso_xp": 2
+  },
+  {
+    "data": "2026-09-29",
+    "titulo": "Semana do TAF - Ter - Descanso Passivo Completo",
+    "descricao": "Day Off absoluto. Foco em manter a rotina de estudos regularizada e alimentação limpa com alta ingestão hídrica. Dormir entre 21h00 e 22h00.",
+    "pace_alvo": "00:00",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-09-30",
+    "titulo": "Semana do TAF - Qua - Trote de Soltura Rápida",
+    "descricao": "Volume: 2 km contínuos a 8,5 km/h na esteira com 1.0% de inclinação. Apenas para tirar o estresse físico e mental da véspera e lubrificar articulações. Sem desgaste.",
+    "pace_alvo": "07:03",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-10-01",
+    "titulo": "Semana do TAF - Qui - Descanso e Preparação Mental",
+    "descricao": "Day Off absoluto. Organização de vestuário de prova, documentos e checagem final da logística do local de teste. Dormir obrigatoriamente cedo.",
+    "pace_alvo": "00:00",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-10-02",
+    "titulo": "Semana do TAF - Sex - Descanso Absoluto Pré-Prova",
+    "descricao": "Day Off total. Evitar caminhadas longas ou qualquer esforço em pé. Foco em relaxamento e mentalização da estratégia de corrida estabilizada.",
+    "pace_alvo": "00:00",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-10-03",
+    "titulo": "Semana do TAF - Sáb - Descanso e Carbo-Loading",
+    "descricao": "Day Off total. Refeições ricas em carboidratos complexos de fácil digestão ao longo do dia para saturação completa dos estoques de glicogênio muscular. Dormir cedo.",
+    "pace_alvo": "00:00",
+    "peso_xp": 1
+  },
+  {
+    "data": "2026-10-04",
+    "titulo": "Semana do TAF - Dom - O DIA DO TESTE OFICIAL (TAF)",
+    "descricao": "EXECUÇÃO DO TRABALHO DE 3 MESES. Entregar a meta revisada de 2.850 metros em 12 minutos. Ritmo fixo em 14,2 km/h na pista ou esteira. Confie na periodização e na biomecânica blindada.",
+    "pace_alvo": "04:12",
+    "distancia_alvo": "2.850m",
+    "peso_xp": 3
+  }
+]
