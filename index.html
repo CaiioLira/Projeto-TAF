@@ -2,147 +2,323 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TAF 2850m | Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TAF 2850m | Nike Run & Apple Edition</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+    <!-- Chart.js para gráficos de performance -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Tesseract.js para OCR real de prints do Zepp e da esteira -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <!-- Mermaid.js para diagramas de estratégia -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
 </head>
 <body class="dark-theme">
-    <div class="app-container">
+
+    <div class="curso-container">
         
-        <!-- SIDEBAR / BOTTOM NAV -->
-        <aside class="sidebar glass-effect">
-            <div class="brand-section">
-                <h2>TAF 2850m</h2>
-                <p>Alvo: 04'26"/km</p>
+        <!-- SIDEBAR LATERAL RETRÁTIL (ESTILO APPLE GLASS + NIKE VOLT) -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-title">
+                    <div class="brand-icon">⚡</div>
+                    <h1>TAF 2850m</h1>
+                </div>
+                <p>Meta Pace: <strong>04'26"/km</strong></p>
+                
+                <!-- AVISO DE CONTAGEM REGRESSIVA NIKE VOLT -->
+                <div class="curso-aviso aviso-calendar">
+                    <div class="aviso-titulo">
+                        <span>🗓️ Data da Prova TAF</span>
+                    </div>
+                    <div class="aviso-conteudo">
+                        Meta: <strong>07/10/2026</strong> <br>
+                        <small id="dias-restantes-tag" style="font-weight: 700; color: var(--nike-volt);">Aguardando contagem...</small>
+                    </div>
+                </div>
             </div>
-            <nav class="navigation">
-                <button class="nav-btn active" data-tab="dashboard">📊 Dashboard</button>
-                <button class="nav-btn" data-tab="planejamento">🗓️ Prescrição</button>
-                <button class="nav-btn" data-tab="log">✅ Registrar</button>
-                <button class="nav-btn" data-tab="graficos">📈 Performance</button>
-            </nav>
+
+            <!-- ÍNDICE DE MÓDULOS E AULAS/TREINOS -->
+            <div class="indice-container">
+                <div class="indice-title">Módulos de Preparação</div>
+                <div id="modulos-tree">
+                    <!-- Gerado dinamicamente via JS -->
+                </div>
+
+                <!-- SEÇÃO DE SIMULADOS -->
+                <div class="simulados-section">
+                    <div class="indice-title">Simulados Oficiais</div>
+                    
+                    <div class="simulado-link" onclick="abrirSimulado('2850m')">
+                        <div class="simulado-link-icon" style="color: var(--nike-volt);">⏱️</div>
+                        <div class="simulado-link-info">
+                            <div class="simulado-link-titulo">Simulado TAF 2850m</div>
+                            <div class="simulado-link-meta">Meta: ≤ 12'41" (12 min)</div>
+                        </div>
+                    </div>
+
+                    <div class="simulado-link" onclick="abrirSimulado('2000m')">
+                        <div class="simulado-link-icon">🏃</div>
+                        <div class="simulado-link-info">
+                            <div class="simulado-link-titulo">Simulado Parcial 2000m</div>
+                            <div class="simulado-link-meta">Ajuste de Ritmo</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEÇÃO DE ARQUIVOS E MATERIAIS (GUIA DE PISTA PDF) -->
+                <div class="arquivos-section">
+                    <div class="indice-title">Materiais & PDFs</div>
+                    <div class="simulado-link" onclick="abrirPdfModal()">
+                        <div class="simulado-link-icon" style="background: rgba(0, 240, 255, 0.15); color: var(--apple-cyan);">📄</div>
+                        <div class="simulado-link-info">
+                            <div class="simulado-link-titulo">Guia de Pista de 400m</div>
+                            <div class="simulado-link-meta">PDF Interativo • Estratégia de Pista</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FOOTER DA SIDEBAR -->
             <div class="sidebar-footer">
-                <button class="theme-toggle-btn" onclick="toggleTheme()">🌓 Alternar Tema</button>
+                <button class="theme-toggle-btn" onclick="toggleTheme()">
+                    <span id="theme-icon">🌓</span> Alternar Modo
+                </button>
             </div>
         </aside>
 
-        <!-- CONTEÚDO PRINCIPAL -->
+        <!-- ÁREA DE CONTEÚDO PRINCIPAL -->
         <main class="content-area">
-            <div class="container-fluid">
-                
-                <header class="main-header glass-effect">
-                    <div class="xp-container">
-                        <div class="xp-info">
-                            <span>Nível de Preparação (XP)</span>
-                            <span id="xp-percentage">0%</span>
+            
+            <!-- TOPBAR DE NAVEGAÇÃO APPLE iOS / MAC -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="toggle-sidebar-btn" onclick="toggleSidebar()" title="Alternar Barra Lateral">
+                        ☰
+                    </button>
+                    <div class="breadcrumbs" id="breadcrumbs-bar">
+                        <span>TAF 2850m</span>
+                        <span class="separator">/</span>
+                        <span class="active" id="bc-atual">Guia de Treino</span>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <!-- XP WIDGET NIKE RUN -->
+                    <div class="xp-widget">
+                        <div class="xp-widget-info">
+                            <span class="xp-label">Energia & Nível (XP)</span>
+                            <span class="xp-value" id="xp-text">0 / 100 XP</span>
                         </div>
-                        <div class="xp-bar-bg">
-                            <div class="xp-bar-fill" id="xp-bar" style="width: 0%;">
-                                <span class="xp-emoji">🏃‍♂️</span>
-                            </div>
+                        <div class="xp-bar-outer">
+                            <div class="xp-bar-inner" id="xp-bar-fill" style="width: 0%;"></div>
                         </div>
                     </div>
-                </header>
 
-                <!-- ABA 1: DASHBOARD -->
-                <section id="tab-dashboard" class="tab-content active">
+                    <!-- NAVEGAÇÃO DE TABS (DESKTOP & IPAD) -->
+                    <nav class="nav-tabs-main">
+                        <button class="tab-btn active" data-view="reader" onclick="switchView('reader')">📖 Guia</button>
+                        <button class="tab-btn" data-view="simulado" onclick="switchView('simulado')">⏱️ Simulado</button>
+                        <button class="tab-btn" data-view="dashboard" onclick="switchView('dashboard')">📊 Analytics</button>
+                        <button class="tab-btn" data-view="log" onclick="switchView('log')">✍️ Log</button>
+                    </nav>
+                </div>
+            </header>
+
+            <!-- ÁREA DE SCROLL PRINCIPAL -->
+            <div class="main-scroll-area">
+                
+                <!-- VIEW 1: GUIA DE TREINO INTERATIVO (READER VIEW) -->
+                <section id="view-reader" class="view-section active">
+                    <div class="reader-header">
+                        <span class="reader-badge-tag" id="reader-modulo-tag">Módulo 1 • Base Aeróbica</span>
+                        <h1 class="reader-title" id="reader-titulo">Selecione um treino no menu lateral</h1>
+                        <p class="reader-subtitle" id="reader-subtitulo">Siga a orientação de ritmo e zonas de intensidade prescritas.</p>
+                    </div>
+
+                    <div class="metrics-grid" style="margin-bottom: 20px;">
+                        <div class="stat-box">
+                            <div class="stat-box-label">Pace Alvo Prescrito</div>
+                            <div class="stat-box-value" id="reader-pace-alvo">04'26"/km</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-box-label">Velocidade Estimada</div>
+                            <div class="stat-box-value" id="reader-speed-alvo" style="color: var(--nike-volt);">13.5 km/h</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-box-label">Recompensa XP</div>
+                            <div class="stat-box-value highlight-volt" id="reader-xp-reward">+20 XP</div>
+                        </div>
+                    </div>
+
+                    <div class="reader-card">
+                        <h2 style="font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: space-between;">
+                            <span>📌 Prescrição Detalhada & Execução</span>
+                            <span id="reader-status-badge" class="stage-badge-tag">⏳ Em Andamento</span>
+                        </h2>
+
+                        <!-- CONTAINER DINÂMICO DE ETAPAS DO TREINO -->
+                        <div id="workout-stages-container" class="workout-stages-list">
+                            <!-- Gerado dinamicamente via JS (Aquecimento, Bloco Principal, Descanso, Desaquecimento) -->
+                        </div>
+
+                        <!-- CONTAINER DINÂMICO DO PLANO TÁTICO ESPECÍFICO DESTE TREINO -->
+                        <div id="workout-tactical-container" style="margin-top: 32px;">
+                            <!-- Gerado dinamicamente via JS (Splits & Dicas do Treino) -->
+                        </div>
+
+                        <!-- BOTÃO DE AÇÃO RÁPIDA: CONCLUIR TREINO -->
+                        <button id="btn-finish-current-workout" class="btn-finish-workout" onclick="concluirTreinoAtualPeloReader()">
+                            ⚡ Marcar Treino de Hoje como Concluído (+XP)
+                        </button>
+                    </div>
+                </section>
+
+                <!-- VIEW 2: SIMULADOR TAF (NIKE CHRONO) -->
+                <section id="view-simulado" class="view-section">
+                    <div class="simulado-hero-card">
+                        <span class="simulado-badge">Simulador Oficial TAF 2850m</span>
+                        <h2 style="font-size: 24px; font-weight: 800;">Pista de Atletismo (7 Voltas + 50m)</h2>
+                        <p style="color: var(--text-secondary); font-size: 14px; margin-top: 6px;">
+                            Marque cada parcial de 400m em tempo real. O sistema calcula o pace acumulado e prevê o resultado!
+                        </p>
+
+                        <div class="chrono-display" id="chrono-display">
+                            00:00.<span class="ms">00</span>
+                        </div>
+
+                        <div class="chrono-controls">
+                            <button class="btn-chrono btn-chrono-start" id="btn-start-chrono" onclick="startChrono()">▶ Iniciar Simulado</button>
+                            <button class="btn-chrono btn-chrono-lap" id="btn-lap-chrono" onclick="recordLap()" disabled>🚩 Marcar Volta (400m)</button>
+                            <button class="btn-chrono btn-chrono-pause" id="btn-pause-chrono" onclick="pauseChrono()" style="display:none;">⏸ Pausar</button>
+                            <button class="btn-chrono btn-chrono-reset" onclick="resetChrono()">🔄 Resetar</button>
+                        </div>
+                    </div>
+
+                    <!-- TABELA DE VOLTAS -->
+                    <div class="laps-table-container">
+                        <h3 style="font-size: 16px; font-weight: 800; margin-bottom: 14px;">📋 Parciais de Volta (Laps)</h3>
+                        <table class="laps-table">
+                            <thead>
+                                <tr>
+                                    <th># Volta</th>
+                                    <th>Distância</th>
+                                    <th>Tempo Volta</th>
+                                    <th>Tempo Total</th>
+                                    <th>Pace Médio</th>
+                                </tr>
+                            </thead>
+                            <tbody id="laps-tbody">
+                                <tr>
+                                    <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 20px;">
+                                        Nenhuma volta registrada. Pressione "Iniciar Simulado" para começar!
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- VIEW 3: DASHBOARD & ANALYTICS -->
+                <section id="view-dashboard" class="view-section">
                     <div class="metrics-grid">
                         <div class="metric-card">
-                            <div class="metric-header"><span>Fase Atual</span></div>
-                            <div class="metric-value" id="fase-atual">Base</div>
-                            <div class="metric-desc" id="fase-datas">--</div>
+                            <div class="metric-header">Fase Atual do Macrociclo</div>
+                            <div class="metric-value" id="fase-atual-val" style="color: var(--nike-volt);">Base Aeróbica</div>
+                            <div class="metric-desc" id="fase-atual-datas">01/07 até 31/07</div>
                         </div>
                         <div class="metric-card">
-                            <div class="metric-header"><span>Próximo Treino</span></div>
-                            <div class="metric-value" id="treino-amanha" style="font-size: 1.5rem;">--</div>
-                            <div class="metric-desc" id="treino-amanha-desc">--</div>
+                            <div class="metric-header">Melhor Pace (2850m)</div>
+                            <div class="metric-value" id="dash-best-pace" style="color: var(--apple-cyan);">04'24"/km</div>
+                            <div class="metric-desc">Dentro do Alvo TAF ✅</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-header">Treinos Concluídos</div>
+                            <div class="metric-value" id="dash-total-concluidos">0 / 0</div>
+                            <div class="metric-desc">Conclusão dos Módulos</div>
                         </div>
                     </div>
 
-                    <!-- Bloco Expansível: Treino do Dia -->
-                    <div class="treino-destaque glass-effect">
-                        <div class="destaque-header">
-                            <h3 id="td-data">Hoje</h3>
-                            <span class="badge-xp" id="td-xp">0 XP</span>
-                        </div>
-                        <h2 id="td-titulo">Descanso</h2>
-                        <div class="destaque-body">
-                            <div class="destaque-bloco">
-                                <h4>Alvo (Pace)</h4>
-                                <p id="td-pace">--</p>
-                            </div>
-                            <div class="destaque-bloco">
-                                <h4>Prescrição Detalhada</h4>
-                                <p id="td-descricao">Recuperação ativa ou descanso total.</p>
-                            </div>
-                        </div>
-                        <button class="btn btn-primary w-100" onclick="redirecionarParaLog()">Ir para Execução</button>
-                    </div>
-                </section>
-
-                <!-- ABA 2: PLANEJAMENTO (JSON UPLOAD) -->
-                <section id="tab-planejamento" class="tab-content">
-                    <div class="upload-zone glass-effect">
-                        <h2>Importar Macrociclo</h2>
-                        <p>Faça o upload do arquivo <strong>.json</strong> estruturado pelo treinador.</p>
-                        <label class="btn btn-secondary w-100" style="text-align: center; cursor: pointer; display: inline-block; margin-top: 15px;">
-                            📁 Selecionar Arquivo JSON
-                            <input type="file" id="file-upload" accept=".json" style="display: none;" onchange="importarPlanejamento(event)">
-                        </label>
-                    </div>
-
-                    <div class="timeline-container">
-                        <h2>Visualização do Macrociclo</h2>
-                        <div id="timeline-lista"></div>
-                    </div>
-                </section>
-
-                <!-- ABA 3: REGISTRAR (LOG) -->
-                <section id="tab-log" class="tab-content">
-                    <div class="form-container glass-effect">
-                        <h2>Registrar Execução Diária</h2>
-                        <form id="form-treino">
-                            <div class="form-grid">
-                                <div class="form-group"><label>Data da Execução</label><input type="date" id="log-data" class="form-control" required></div>
-                                <div class="form-group"><label>Treino Referência</label><select id="log-treino-ref" class="form-control" required></select></div>
-                            </div>
-                            <div class="form-grid">
-                                <div class="form-group"><label>Pace Médio (mm:ss)</label><input type="text" id="log-pace" class="form-control" placeholder="04:30" required></div>
-                                <div class="form-group"><label>Distância Total (km)</label><input type="number" step="0.01" id="log-distancia" class="form-control" required></div>
-                            </div>
-                            <div class="form-grid">
-                                <div class="form-group"><label>RPE (Percepção 1-10)</label><input type="number" min="1" max="10" id="log-rpe" class="form-control" required></div>
-                                <div class="form-group"><label>Duração (minutos)</label><input type="number" id="log-duracao" class="form-control" required></div>
-                            </div>
-                            
-                            <hr class="form-divider">
-                            <h3 class="form-subtitle">Métricas do Sistema Nervoso (Sono)</h3>
-                            
-                            <div class="form-grid">
-                                <div class="form-group"><label>Sono Total (minutos)</label><input type="number" id="log-sono-total" class="form-control" placeholder="Ex: 420"></div>
-                                <div class="form-group"><label>Sono Profundo (minutos)</label><input type="number" id="log-sono-profundo" class="form-control" placeholder="Ex: 90"></div>
-                            </div>
-                            <button type="submit" class="btn btn-primary w-100">Salvar Log & Calcular CIT</button>
-                        </form>
-                    </div>
-                </section>
-
-                <!-- ABA 4: PERFORMANCE -->
-                <section id="tab-graficos" class="tab-content">
                     <div class="charts-grid">
                         <div class="chart-box">
-                            <h3>Evolução de Pace vs Alvo</h3>
+                            <h3>📈 Evolução de Pace Realizado vs Meta (04'26")</h3>
                             <canvas id="chart-pace"></canvas>
                         </div>
                         <div class="chart-box">
-                            <h3>Volume Semanal (km)</h3>
+                            <h3>📊 Volume Semanal Acumulado (km)</h3>
                             <canvas id="chart-volume"></canvas>
                         </div>
                         <div class="chart-box full-width">
-                            <h3>SNC: Fadiga Interna vs Sono Profundo</h3>
+                            <h3>🧠 Saúde do SNC: Carga (CIT) vs Sono Profundo</h3>
                             <canvas id="chart-saude"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 4: REGISTRO DE LOG MANUAL & IMPORTAÇÃO -->
+                <section id="view-log" class="view-section">
+                    <div class="grid-2col">
+                        <div class="reader-card">
+                            <h2 style="font-size: 18px; font-weight: 800;">📁 Importar Macrociclo (.JSON)</h2>
+                            <p style="color: var(--text-secondary); font-size: 13.5px; margin: 8px 0 16px;">
+                                Carregue a prescrição do seu treinador em formato `.json` para atualizar as semanas automaticamente.
+                            </p>
+                            <label class="btn btn-secondary w-100" style="text-align: center; cursor: pointer; display: block;">
+                                Selecionar Arquivo .JSON
+                                <input type="file" id="file-upload" accept=".json" style="display: none;" onchange="importarPlanejamento(event)">
+                            </label>
+                        </div>
+
+                        <div class="reader-card" style="grid-column: span 2;">
+                            <h2 style="font-size: 18px; font-weight: 800;">✍️ Registrar Execução Diária</h2>
+                            <form id="form-treino" style="margin-top: 16px;">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label>Data da Execução</label>
+                                        <input type="date" id="log-data" class="form-control" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Treino Prescrito de Referência</label>
+                                        <select id="log-treino-ref" class="form-control" required></select>
+                                    </div>
+                                </div>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label>Pace Médio (mm:ss)</label>
+                                        <input type="text" id="log-pace" class="form-control" placeholder="04:26" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Distância Total (km)</label>
+                                        <input type="number" step="0.01" id="log-distancia" class="form-control" placeholder="2.85" required>
+                                    </div>
+                                </div>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label>Percepção de Esforço (RPE 1-10)</label>
+                                        <input type="number" min="1" max="10" id="log-rpe" class="form-control" placeholder="7" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Duração Total (minutos)</label>
+                                        <input type="number" id="log-duracao" class="form-control" placeholder="12" required>
+                                    </div>
+                                </div>
+
+                                <h3 style="font-size: 14px; font-weight: 800; margin: 20px 0 12px; color: var(--nike-volt);">🌙 Métricas de Recuperação (Sono)</h3>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label>Sono Total (minutos)</label>
+                                        <input type="number" id="log-sono-total" class="form-control" placeholder="480">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Sono Profundo (minutos)</label>
+                                        <input type="number" id="log-sono-profundo" class="form-control" placeholder="110">
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary w-100" style="margin-top: 16px;">
+                                    💾 Salvar Execução e Somar XP
+                                </button>
+                            </form>
                         </div>
                     </div>
                 </section>
@@ -150,6 +326,261 @@
             </div>
         </main>
     </div>
+
+    <!-- BARRA INFERIOR DE NAVEGAÇÃO MOBILE PARA IPHONE -->
+    <nav class="mobile-bottom-nav">
+        <button class="mobile-nav-item active" data-view="reader" onclick="switchView('reader')">
+            <span class="icon">📖</span>
+            <span>Guia</span>
+        </button>
+        <button class="mobile-nav-item" data-view="simulado" onclick="switchView('simulado')">
+            <span class="icon">⏱️</span>
+            <span>Simulado</span>
+        </button>
+        <button class="mobile-nav-item" data-view="dashboard" onclick="switchView('dashboard')">
+            <span class="icon">📊</span>
+            <span>Analytics</span>
+        </button>
+        <button class="mobile-nav-item" data-view="log" onclick="switchView('log')">
+            <span class="icon">✍️</span>
+            <span>Log</span>
+        </button>
+    </nav>
+
+    <!-- MODAL APPLE DO GUIA DE PISTA PDF -->
+    <div class="modal-overlay" id="pdf-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>📜 Guia Tático de Pista (400m) - TAF 2850m</h2>
+                <button class="modal-close-btn" onclick="fecharPdfModal()">✕</button>
+            </div>
+            <div class="modal-body" id="pdf-printable-content">
+                <p style="font-weight: 700; color: var(--nike-volt);">
+                    MANUAL TÁTICO DE EXECUÇÃO EM PISTA DE ATLETISMO DE 400M
+                </p>
+                <p>
+                    A prova de 2850m em pista oficial exige a conclusão de exatamente <strong>7 voltas de 400m + 50 metros finais</strong> no tempo máximo estipulado (Alvo Pace: 04'26"/km = 12min38s total).
+                </p>
+
+                <h3>1. Estratégia de Ritmo por Volta (Splits)</h3>
+                <ul>
+                    <li><strong>Volta 1 (0 a 400m) - Saída Controlada:</strong> Alvo 1'44". Evite a arrancada explosiva provocada pela adrenalina da largada.</li>
+                    <li><strong>Voltas 2 a 4 (400m a 1600m) - Cruzeiro de Ritmo:</strong> Alvo 1'46" por volta. Corra exatamente na linha interna da raia 1.</li>
+                    <li><strong>Voltas 5 a 6 (1600m a 2400m) - Ponto Crítico de Fadiga:</strong> Controle mental, foco na respiração rítmica (2 inspirações para 2 passadas).</li>
+                    <li><strong>Volta 7 + 50m (2400m a 2850m) - Sprint Final:</strong> Abra a passada nos últimos 250m e entregue a capacidade máxima anaeróbica.</li>
+                </ul>
+
+                <h3>2. Eficiência em Curvas</h3>
+                <p>
+                    Corra sempre rente ao cordão interno da Raia 1. Correr a apenas 30cm para fora ao longo das 7 voltas adiciona cerca de 15 a 20 metros extras na distância total!
+                </p>
+
+                <h3>3. Nutrição e Hidratação Pré-Prova</h3>
+                <p>
+                    Hidratação: 500ml de água até 2h antes. Refeição leve rica em carboidratos complexos 3h antes. Evite fibras ou alimentos gordurosos.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="fecharPdfModal()">Fechar</button>
+                <button class="btn btn-primary" onclick="imprimirPdfGuia()">🖨️ Imprimir / Salvar PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL APPLE GLASS DE CONCLUSÃO RÁPIDA DE TREINO (T-REX 3 / ZEPP EDITION) -->
+    <div class="modal-overlay" id="modal-log-execution">
+        <div class="modal-card" style="max-width: 720px;">
+            <div class="modal-header">
+                <h2>⚡ Concluir Treino & Registrar Execução (Zepp / T-Rex 3)</h2>
+                <button class="modal-close-btn" onclick="fecharModalConclusaoTreino()">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-modal-execution">
+                    <p style="color: var(--nike-volt); font-weight: 700; margin-bottom: 14px; font-size: 13.5px;" id="modal-treino-nome">
+                        Treino: Selecionado
+                    </p>
+
+                    <!-- CAIXA DE IMPORTAÇÃO RÁPIDA (TEXTO DO ZEPP OU PRINT DA ESTEIRA) -->
+                    <div style="background: rgba(0,0,0,0.3); border: 1px dashed var(--apple-border); border-radius: var(--radius-md); padding: 14px; margin-bottom: 18px;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="font-size: 12px; font-weight: 800; color: var(--nike-volt); text-transform: uppercase; letter-spacing: 0.5px;">
+                                📋 Importador Rápido Zepp / Print da Esteira
+                            </span>
+                            <span style="font-size: 11px; color: var(--text-muted);">Cole um texto ou imagem do Zepp</span>
+                        </div>
+                        <div style="display: flex; gap: 8px;">
+                            <input type="text" id="zepp-quick-paste" class="form-control" style="flex: 1; font-size: 12.5px;" placeholder="Ex: 5,00 km pace 04:26 12 min 165 bpm 176 spm TE 4.2">
+                            <button type="button" class="btn btn-secondary" style="padding: 8px 14px; font-size: 12px;" onclick="processarTextoZepp()">✨ Auto-preencher</button>
+                        </div>
+                        <div style="margin-top: 10px; display: flex; align-items: center; justify-content: space-between;">
+                            <label style="font-size: 11.5px; color: var(--apple-cyan); cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+                                📷 Anexar / Colar Print da Esteira ou Zepp
+                                <input type="file" id="zepp-print-upload" accept="image/*" style="display: none;" onchange="processarPrintImagem(event)">
+                            </label>
+                            <span id="print-upload-status" style="font-size: 11px; color: var(--nike-volt);"></span>
+                        </div>
+                    </div>
+
+                    <!-- TOGGLE TIPO DE TREINO: CORRIDA VS FORÇA -->
+                    <div style="display: flex; gap: 8px; margin-bottom: 18px; background: rgba(0,0,0,0.25); padding: 4px; border-radius: var(--radius-full); border: 1px solid var(--apple-border);">
+                        <button type="button" class="tab-btn active" id="btn-mode-corrida" style="flex: 1; text-align: center;" onclick="setWorkoutMode('corrida')">
+                            🏃‍♂️ Métricas de Corrida (Zepp Run)
+                        </button>
+                        <button type="button" class="tab-btn" id="btn-mode-forca" style="flex: 1; text-align: center;" onclick="setWorkoutMode('forca')">
+                            🏋️ Métricas de Força (Zepp Strength)
+                        </button>
+                    </div>
+
+                    <!-- SEÇÃO A: MÉTRICAS DE CORRIDA (ZEPP RUN) -->
+                    <div id="section-metrics-corrida">
+                        <h3 style="font-size: 13px; font-weight: 800; color: var(--apple-cyan); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 10px;">
+                            🏃‍♂️ Desempenho de Corrida (T-Rex 3)
+                        </h3>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Data da Execução</label>
+                                <input type="date" id="m-log-data" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Pace Médio (mm:ss)</label>
+                                <input type="text" id="m-log-pace" class="form-control" placeholder="04:26">
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Distância (km)</label>
+                                <input type="number" step="0.01" id="m-log-distancia" class="form-control" placeholder="2.85">
+                            </div>
+                            <div class="form-group">
+                                <label>Duração (minutos)</label>
+                                <input type="number" id="m-log-duracao" class="form-control" placeholder="12">
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>FC Médio (BPM)</label>
+                                <input type="number" id="m-log-fc-medio" class="form-control" placeholder="162">
+                            </div>
+                            <div class="form-group">
+                                <label>FC Máximo (BPM)</label>
+                                <input type="number" id="m-log-fc-max" class="form-control" placeholder="178">
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Cadência Média (SPM)</label>
+                                <input type="number" id="m-log-cadencia" class="form-control" placeholder="174">
+                            </div>
+                            <div class="form-group">
+                                <label>Training Effect Aeróbico (1.0-5.0)</label>
+                                <input type="number" step="0.1" min="1.0" max="5.0" id="m-log-te" class="form-control" placeholder="4.2">
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 10px;">
+                            <label>Esforço RPE (1 a 10)</label>
+                            <input type="number" min="1" max="10" id="m-log-rpe" class="form-control" placeholder="8">
+                        </div>
+                    </div>
+
+                    <!-- SEÇÃO B: MÉTRICAS DE FORÇA (ZEPP STRENGTH) -->
+                    <div id="section-metrics-forca" style="display: none;">
+                        <h3 style="font-size: 13px; font-weight: 800; color: var(--nike-volt); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 10px;">
+                            🏋️ Cargas dos Exercícios Sugeridos & Métricas de Força
+                        </h3>
+                        
+                        <!-- CONTAINER DINÂMICO DE CARGA POR EXERCÍCIO DA SESSÃO -->
+                        <div id="container-cargas-exercicios" style="background: rgba(255,255,255,0.03); border: 1px solid var(--apple-border); border-radius: var(--radius-md); padding: 14px; margin-bottom: 16px;">
+                            <!-- Preenchido via JS com inputs para cada exercício do treino -->
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Séries Totais Concluídas</label>
+                                <input type="number" id="m-log-series" class="form-control" placeholder="16">
+                            </div>
+                            <div class="form-group">
+                                <label>Descanso Médio entre Séries (seg)</label>
+                                <input type="number" id="m-log-descanso" class="form-control" placeholder="60">
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>FC Médio na Musculação (BPM)</label>
+                                <input type="number" id="m-log-fc-forca" class="form-control" placeholder="135">
+                            </div>
+                            <div class="form-group">
+                                <label>Fadiga Muscular RPE (1 a 10)</label>
+                                <input type="number" min="1" max="10" id="m-log-rpe-forca" class="form-control" placeholder="8">
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Foco Muscular Principal</label>
+                                <select id="m-log-foco" class="form-control">
+                                    <option value="Membros Inferiores">Membros Inferiores (Pernas)</option>
+                                    <option value="Membros Superiores">Membros Superiores (Costas/Peito/Ombro)</option>
+                                    <option value="Core & Estabilidade">Core & Abdominais</option>
+                                    <option value="Jiu-Jitsu / Mobilidade">Jiu-Jitsu / Mobilidade</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Fadiga Muscular RPE (1 a 10)</label>
+                                <input type="number" min="1" max="10" id="m-log-rpe-forca" class="form-control" placeholder="8">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SEÇÃO C: MÉTRICAS DE SAÚDE & RECUPERAÇÃO T-REX 3 / ZEPP READINESS -->
+                    <h3 style="font-size: 13px; font-weight: 800; color: var(--apple-purple); text-transform: uppercase; letter-spacing: 0.6px; margin: 20px 0 10px 0;">
+                        🌙 Prontidão Zepp Readiness & Recuperação SNC
+                    </h3>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Zepp Readiness Score (0-100)</label>
+                            <input type="number" min="0" max="100" id="m-log-readiness" class="form-control" placeholder="85">
+                        </div>
+                        <div class="form-group">
+                            <label>HRV / VFC (ms)</label>
+                            <input type="number" id="m-log-hrv" class="form-control" placeholder="68">
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Sono Total (minutos)</label>
+                            <input type="number" id="m-log-sono-total" class="form-control" placeholder="460">
+                        </div>
+                        <div class="form-group">
+                            <label>Sono Profundo / NREM (minutos)</label>
+                            <input type="number" id="m-log-sono-profundo" class="form-control" placeholder="105">
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Nível de Dor Muscular (1 Leve - 5 Forte)</label>
+                            <input type="number" min="1" max="5" id="m-log-dor" class="form-control" placeholder="2">
+                        </div>
+                    </div>
+
+                    <div class="modal-footer" style="padding: 16px 0 0 0; border: none;">
+                        <button type="button" class="btn btn-secondary" onclick="fecharModalConclusaoTreino()">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">⚡ Salvar & Confirmar +XP</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT DA APLICAÇÃO -->
     <script src="script.js"></script>
 </body>
 </html>
